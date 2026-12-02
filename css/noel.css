@@ -23,3 +23,6 @@
 .noel > :first-child { margin-top: 0; }
 .noel-avis { text-align: center; font-size: .95rem; color: var(--encre-douce); padding-bottom: .9rem; border-bottom: 1px solid #eadfce; }
 .noel-avis span { color: var(--or); letter-spacing: .1em; }
+/* bandeau dans la barre de navigation : reste visible au défilement */
+@media (max-width: 640px) { .noel-bandeau { font-size: .88rem; padding: .45rem .8rem; } .noel-long { display: none; } }
+html { scroll-padding-top: 7.5rem; } /* les ancres (#formulaire…) ne passent pas sous la barre collante */
