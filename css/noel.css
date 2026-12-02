@@ -20,3 +20,4 @@
 .bouton.noel-rouge { background: #8e2433; }
 .bouton.noel-rouge:hover { background: #6f1a27; }
 @media (max-width: 640px) { .noel { padding: 1.3rem; } }
+.noel > :first-child { margin-top: 0; }
