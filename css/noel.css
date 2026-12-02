@@ -1,0 +1,22 @@
+/* Offre de Noël 2026 : bandeau et bloc retirés automatiquement le 25/12 (attribut data-jusqu + script en bas de page) */
+.noel-bandeau { background: #8e2433; color: #fff; text-align: center; padding: .55rem 1rem; font-size: .95rem; line-height: 1.4; }
+.noel-bandeau a { color: #fff; font-weight: 500; text-underline-offset: 3px; white-space: nowrap; }
+.noel { max-width: 760px; margin-left: auto; margin-right: auto; background: #fff; border: 1px solid #eadfce; border-radius: var(--rayon); box-shadow: var(--ombre); padding: 2rem 2.4rem; }
+.noel .surtitre { color: #8e2433; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; font-size: .82rem; }
+.noel h2, .noel h3 { text-align: left; }
+.noel h2 { color: #3a4518; margin: .2rem 0 .6rem; }
+.noel-formules { list-style: none; margin: 1rem 0; }
+.noel-formules li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .7rem 0; border-bottom: 1px dashed #ece2d4; }
+.noel-formules strong { font-family: var(--police-titres); font-size: 1.35rem; color: #3a4518; }
+.noel-formules .duree { display: block; color: var(--encre-douce); font-size: .92rem; }
+.noel-prix { text-align: right; white-space: nowrap; }
+.noel-prix b { font-family: var(--police-titres); font-size: 1.9rem; color: #3a4518; }
+.noel-prix s { display: block; color: #8e2433; font-size: .88rem; }
+.noel-bonus { background: #f9eef0; border-left: 3px solid #8e2433; border-radius: 8px; padding: .8rem 1rem; margin: 1rem 0; }
+.noel h3 { margin: 1.6rem 0 .4rem; }
+.noel ol { padding-left: 1.2rem; }
+.noel ol li { margin: .45rem 0; }
+.noel .boutons { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.2rem; }
+.bouton.noel-rouge { background: #8e2433; }
+.bouton.noel-rouge:hover { background: #6f1a27; }
+@media (max-width: 640px) { .noel { padding: 1.3rem; } }

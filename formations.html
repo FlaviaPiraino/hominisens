@@ -19,10 +19,12 @@
   <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
   <link rel="apple-touch-icon" href="favicon.png">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/noel.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Faut-il déjà savoir masser pour se former chez HominiSens ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Les formations s'adressent à tous les profils : professionnels du bien-être installés (diplômés ou non), personnes en reconversion, salariés d'entreprise, particuliers novices. Des prérequis sont simplement conseillés pour certains modules avancés (détaillés dans les CGV et l'offre de formation)."}}, {"@type": "Question", "name": "Y a-t-il des prérequis pour se former ?", "acceptedAnswer": {"@type": "Answer", "text": "Des prérequis sont conseillés, mais il ne s'agit pas de prérequis diplômants ou qualifiants : ce sont des préconisations pédagogiques, liées au savoir-vivre et au savoir-être, ainsi qu'une capacité physique minimale, elle aussi susceptible d'être adaptée selon vos besoins. Vous les retrouverez en détail dans les Conditions Générales de Vente et dans l'Offre complète de formation."}}, {"@type": "Question", "name": "Jusqu'à quand puis-je m'inscrire ?", "acceptedAnswer": {"@type": "Answer", "text": "Toute inscription est possible jusqu'à 7 jours avant le début de la session. Une inscription tardive implique simplement des modalités contractuelles et financières différentes, n'impactant pas le délai normal de rétractation de 10 jours."}}, {"@type": "Question", "name": "Puis-je financer ma formation avec mon CPF ?", "acceptedAnswer": {"@type": "Answer", "text": "Non, le CPF n'est pas éligible. En revanche, l'organisme étant certifié Qualiopi, vous pouvez mobiliser un OPCO (salariés), France Travail (demandeurs d'emploi), un FAF (indépendants), la Région ou le FNE. Je vous fournis devis et programme détaillé pour votre dossier."}}, {"@type": "Question", "name": "Que reçoit-on à l'issue de la formation ?", "acceptedAnswer": {"@type": "Answer", "text": "Après une évaluation finale pratique en fin de session, une attestation de formation détaillant les compétences travaillées est fournie à chaque stagiaire. Depuis 2021, 100 % des stagiaires ont reçu leur attestation et utilisent leurs nouvelles compétences dans leur vie personnelle ou professionnelle. L'attestation remise ne correspond ni à un diplôme ni à une certification officielle : les formations ne sont pas inscrites au RNCP ni au Répertoire spécifique (RS)."}}, {"@type": "Question", "name": "Les formations sont-elles accessibles aux personnes en situation de handicap ?", "acceptedAnswer": {"@type": "Answer", "text": "L'organisme s'engage à étudier toute demande d'adaptation, en lien avec sa référente handicap (Mme Piraino Flavia, 06 74 25 25 54) et des partenaires spécialisés. Contactez-moi en amont pour préparer votre accueil dans les meilleures conditions. Le lieu d'accueil habituel n'étant pas accessible aux personnes à mobilité réduite, le module peut être délocalisé dans un lieu adapté. Le document des partenaires de l'accessibilité handicap est consultable sur le site (PDF)."}}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+<div class="noel-bandeau" data-jusqu="2026-12-25T00:00:00+01:00">🎄 Cartes cadeaux de Noël dès 40 € au lieu de 60 €, jusqu'au 24 décembre. <a href="index.html#noel">Voir l'offre</a></div>
 <nav aria-label="Navigation principale">
   <div class="nav-inner">
     <a class="nav-marque" href="index.html">Homini<span>Sens</span></a>
@@ -302,5 +304,6 @@
   });
 })();
 </script>
+<script>document.querySelectorAll("[data-jusqu]").forEach(function(e){if(Date.now()>=Date.parse(e.dataset.jusqu))e.remove()})</script>
 </body>
 </html>

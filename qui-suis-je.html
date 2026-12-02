@@ -19,9 +19,11 @@
   <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
   <link rel="apple-touch-icon" href="favicon.png">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/noel.css">
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+<div class="noel-bandeau" data-jusqu="2026-12-25T00:00:00+01:00">🎄 Cartes cadeaux de Noël dès 40 € au lieu de 60 €, jusqu'au 24 décembre. <a href="index.html#noel">Voir l'offre</a></div>
 <nav aria-label="Navigation principale">
   <div class="nav-inner">
     <a class="nav-marque" href="index.html">Homini<span>Sens</span></a>
@@ -165,5 +167,6 @@
   });
 })();
 </script>
+<script>document.querySelectorAll("[data-jusqu]").forEach(function(e){if(Date.now()>=Date.parse(e.dataset.jusqu))e.remove()})</script>
 </body>
 </html>

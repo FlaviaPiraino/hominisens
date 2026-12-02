@@ -19,10 +19,12 @@
   <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
   <link rel="apple-touch-icon" href="favicon.png">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/noel.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment choisir entre les différents massages ?", "acceptedAnswer": {"@type": "Answer", "text": "Inutile de choisir seul(e) : indiquez-moi votre besoin du jour (détente, récupération sportive, tensions du dos, grossesse, éclat du visage…) et le temps que vous souhaitez vous accorder. Je vous guide vers le soin le plus adapté, et presque tous sont combinables entre eux."}}, {"@type": "Question", "name": "Peut-on mixer plusieurs techniques dans une même séance ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, c'est même l'esprit HominiSens : les tarifs dépendent uniquement de la durée choisie (45, 60 ou 90 min), pas du nombre de techniques utilisées."}}, {"@type": "Question", "name": "Proposez-vous des massages en duo ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui : la plupart des soins existent en version duo, à partir de 120 € net de TVA pour 2 × 45 minutes. Idéal en couple, entre amis ou en famille."}}, {"@type": "Question", "name": "Y a-t-il des contre-indications ?", "acceptedAnswer": {"@type": "Answer", "text": "Certaines situations (fièvre, pathologies en cours, premier trimestre de grossesse…) demandent une précaution ou un avis médical préalable. Parlons-en simplement au moment de la réservation : j'adapte ou je reporte le soin si nécessaire."}}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+<div class="noel-bandeau" data-jusqu="2026-12-25T00:00:00+01:00">🎄 Cartes cadeaux de Noël dès 40 € au lieu de 60 €, jusqu'au 24 décembre. <a href="index.html#noel">Voir l'offre</a></div>
 <nav aria-label="Navigation principale">
   <div class="nav-inner">
     <a class="nav-marque" href="index.html">Homini<span>Sens</span></a>
@@ -206,5 +208,6 @@
   });
 })();
 </script>
+<script>document.querySelectorAll("[data-jusqu]").forEach(function(e){if(Date.now()>=Date.parse(e.dataset.jusqu))e.remove()})</script>
 </body>
 </html>

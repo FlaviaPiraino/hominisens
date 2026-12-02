@@ -19,6 +19,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
   <link rel="apple-touch-icon" href="favicon.png">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/noel.css">
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Est-ce que remplir le dossier m'engage ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Le dossier me permet de faire connaissance avec vous et de vérifier que la formation correspond à votre projet. Vous ne vous engagez qu'à la signature du contrat de formation."}}, {"@type": "Question", "name": "Je ne sais pas encore quelle formation choisir", "acceptedAnswer": {"@type": "Answer", "text": "Choisissez celle qui vous attire le plus et décrivez votre projet : je vous conseillerai lors de notre échange. Vous pouvez aussi parcourir le catalogue des formations."}}, {"@type": "Question", "name": "Jusqu'à quand puis-je m'inscrire ?", "acceptedAnswer": {"@type": "Answer", "text": "Toute inscription est possible jusqu'à 7 jours avant le début de la session. Une inscription tardive implique simplement des modalités contractuelles et financières différentes, limitant par exemple le délai normal de rétractation (10 jours ouvrés de base)."}}, {"@type": "Question", "name": "Que deviennent mes informations ?", "acceptedAnswer": {"@type": "Answer", "text": "Elles servent uniquement à préparer votre inscription et les documents de votre formation. Elles ne sont jamais transmises à des tiers à des fins commerciales — voir la politique de confidentialité."}}]}</script>
   <style>
     .etapes.cinq { display: block; max-width: 820px; margin: 1.4rem auto 0; position: relative; }
@@ -56,6 +57,7 @@
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+<div class="noel-bandeau" data-jusqu="2026-12-25T00:00:00+01:00">🎄 Cartes cadeaux de Noël dès 40 € au lieu de 60 €, jusqu'au 24 décembre. <a href="index.html#noel">Voir l'offre</a></div>
 <nav aria-label="Navigation principale">
   <div class="nav-inner">
     <a class="nav-marque" href="index.html">Homini<span>Sens</span></a>
@@ -396,5 +398,6 @@
   });
 })();
 </script>
+<script>document.querySelectorAll("[data-jusqu]").forEach(function(e){if(Date.now()>=Date.parse(e.dataset.jusqu))e.remove()})</script>
 </body>
 </html>

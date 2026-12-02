@@ -19,11 +19,13 @@
   <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
   <link rel="apple-touch-icon" href="favicon.png">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/noel.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HealthAndBeautyBusiness", "name": "HominiSens", "description": "Massages bien-être sur-mesure et formations en massage bien-être, organisme certifié Qualiopi, à Mouvaux près de Lille.", "url": "https://www.hominisens.com", "telephone": "+33674252554", "image": "https://www.hominisens.com/images/entete-accueil.jpg", "priceRange": "40 € - 300 €", "email": "flaviapiraino@gmail.com", "address": {"@type": "PostalAddress", "streetAddress": "58 rue de Londres", "addressLocality": "Mouvaux", "postalCode": "59420", "addressCountry": "FR"}, "areaServed": ["Mouvaux", "Tourcoing", "Roubaix", "Marcq-en-Barœul", "Lille"], "founder": {"@type": "Person", "name": "Flavia Piraino"}, "sameAs": ["https://facebook.com/HominiSens", "https://instagram.com/hominisens"]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Où ont lieu les soins ?", "acceptedAnswer": {"@type": "Answer", "text": "Uniquement sur rendez-vous, en cabinet à Mouvaux. Également sur demande à domicile, dans un rayon de 20 km maximum autour de Mouvaux, avec un supplément de 10 € net de TVA pour le déplacement."}}, {"@type": "Question", "name": "Comment réserver un massage ?", "acceptedAnswer": {"@type": "Answer", "text": "Le plus simple : appelez-moi au 06 74 25 25 54 ou envoyez votre demande via la page Réserver. Nous choisissons ensemble le soin et la durée les plus adaptés à vos besoins."}}, {"@type": "Question", "name": "Les massages HominiSens sont-ils thérapeutiques ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Il s'agit de massages bien-être, à visée exclusivement de détente et de relaxation, non thérapeutiques et non sexuels. Ils ne remplacent en aucun cas un avis ou un traitement médical."}}, {"@type": "Question", "name": "Proposez-vous des cartes cadeaux ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui ! La carte cadeau HominiSens est le moyen idéal d'offrir une parenthèse de détente à un proche. Contactez-moi par téléphone ou via le formulaire pour la commander."}}, {"@type": "Question", "name": "Qui peut suivre une formation HominiSens ?", "acceptedAnswer": {"@type": "Answer", "text": "Tout le monde : professionnels du bien-être, personnes en reconversion, entreprises, particuliers curieux. L'organisme est certifié Qualiopi : selon votre statut et les critères de chaque dispositif, une prise en charge par un financeur externe peut être possible (OPCO, France Travail, FAF, Région, FNE)."}}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+<div class="noel-bandeau" data-jusqu="2026-12-25T00:00:00+01:00">🎄 Cartes cadeaux de Noël dès 40 € au lieu de 60 €, jusqu'au 24 décembre. <a href="index.html#noel">Voir l'offre</a></div>
 <nav aria-label="Navigation principale">
   <div class="nav-inner">
     <a class="nav-marque" href="index.html">Homini<span>Sens</span></a>
@@ -63,6 +65,31 @@
 </div>
 
 <main id="contenu">
+
+  <section class="noel" id="noel" data-jusqu="2026-12-25T00:00:00+01:00">
+      <p class="surtitre">Offre de Noël · jusqu'au 24 décembre</p>
+      <h2>Les p'tits cadeaux de fin d'année</h2>
+      <p>Offrez un soin au choix, à prix doux pour les fêtes.</p>
+      <ul class="noel-formules">
+        <li><span><strong>Petit plaisir d'offrir</strong><span class="duree">45 min de soin au choix</span></span><span class="noel-prix"><b>40 €</b><s>au lieu de 60 €</s></span></li>
+        <li><span><strong>Belle parenthèse</strong><span class="duree">60 min de soin au choix</span></span><span class="noel-prix"><b>60 €</b><s>au lieu de 80 €</s></span></li>
+        <li><span><strong>Apaisement complet</strong><span class="duree">90 min de soin au choix</span></span><span class="noel-prix"><b>90 €</b><s>au lieu de 110 €</s></span></li>
+      </ul>
+      <p class="noel-bonus"><strong>En plus : un bon de 10 € offert</strong> pour chaque carte cadeau, à valoir sur toute la carte des prestations, de janvier à décembre 2027.</p>
+      <p class="petit">Cartes cadeaux valables de janvier à juillet 2027. Tarifs nets de TVA.</p>
+      <h3>Comment procéder ?</h3>
+      <ol>
+        <li><strong>Contactez-moi</strong> avec vos coordonnées, le nom et le prénom du destinataire et la formule choisie.</li>
+        <li><strong>Réglez et récupérez la carte</strong>, au choix :<br>
+          – en main propre à Mouvaux, sous enveloppe personnalisée, jusqu'au 24 décembre 12 h (espèces, chèque ou virement) ;<br>
+          – par mail, en version numérique à imprimer (virement).</li>
+        <li><strong>Profitez !</strong></li>
+      </ol>
+      <div class="boutons">
+        <a class="bouton noel-rouge" href="contact.html">Commander ma carte cadeau</a>
+        <a class="bouton contour" href="tel:+33674252554">06 74 25 25 54</a>
+      </div>
+  </section>
 
   <section class="centre">
     <h2>Votre parenthèse de bien-être, pensée pour vous</h2>
@@ -224,5 +251,6 @@
   });
 })();
 </script>
+<script>document.querySelectorAll("[data-jusqu]").forEach(function(e){if(Date.now()>=Date.parse(e.dataset.jusqu))e.remove()})</script>
 </body>
 </html>
