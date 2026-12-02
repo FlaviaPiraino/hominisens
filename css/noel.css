@@ -21,3 +21,5 @@
 .bouton.noel-rouge:hover { background: #6f1a27; }
 @media (max-width: 640px) { .noel { padding: 1.3rem; } }
 .noel > :first-child { margin-top: 0; }
+.noel-avis { text-align: center; font-size: .95rem; color: var(--encre-douce); padding-bottom: .9rem; border-bottom: 1px solid #eadfce; }
+.noel-avis span { color: var(--or); letter-spacing: .1em; }
