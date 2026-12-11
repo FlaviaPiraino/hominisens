@@ -82,13 +82,11 @@
 
   <section id="formulaire" class="centre">
     <h2>Écrivez-moi</h2>
-    <form class="formulaire" action="merci.html" data-envoi="https://formsubmit.co/flaviapiraino@gmail.com" method="POST">
-      <input type="hidden" name="_subject" value="Nouveau message via Hominisens.com">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_next" value="https://www.hominisens.com/merci.html">
-      <input type="text" name="_honey" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <input type="hidden" name="_blacklist" value="http://, https://, onpartage, probox, .my.id, bitcoin, crypto, casino, viagra, backlink">
+    <form class="formulaire" action="merci.html" data-envoi="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="CLE_WEB3FORMS">
+      <input type="hidden" name="subject" value="Nouveau message via Hominisens.com">
+      <input type="hidden" name="from_name" value="Site HominiSens">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 
       <div class="form-ligne">
         <label>Prénom
@@ -195,21 +193,31 @@
 })();
 </script>
 <script>
-/* Anti-spam discret : l'adresse d'envoi n'est ajoutée qu'après une vraie interaction humaine,
-   et un envoi en moins de 4 secondes est bloqué (les robots remplissent tout instantanément). */
+/* Envoi des formulaires via Web3Forms, sans quitter la page.
+   Anti-spam discret : envoi bloqué sans vraie interaction humaine ou en moins de 4 secondes.
+   Si l'envoi échoue, le visiteur est prévenu et reçoit l'adresse mail directe : aucune demande perdue en silence. */
 (function(){
   document.querySelectorAll('form[data-envoi]').forEach(function(f){
-    var t0=Date.now(), humain=false;
-    var activer=function(){ if(!humain){ humain=true; f.setAttribute('action', f.getAttribute('data-envoi')); } };
-    ['pointerdown','keydown','focusin','touchstart'].forEach(function(ev){ f.addEventListener(ev, activer, {once:true, passive:true}); });
+    var t0=Date.now(), humain=false, bouton=f.querySelector('button[type="submit"]');
+    ['pointerdown','keydown','focusin','touchstart'].forEach(function(ev){ f.addEventListener(ev, function(){ humain=true; }, {once:true, passive:true}); });
+    var dire=function(txt){
+      var m=f.querySelector('.anti-spam-msg');
+      if(!m){ m=document.createElement('p'); m.className='petit centre anti-spam-msg'; m.setAttribute('role','alert'); f.appendChild(m); }
+      m.innerHTML=txt;
+    };
     f.addEventListener('submit', function(e){
-      var trop=Date.now()-t0<4000, piege=f.querySelector('[name="_honey"]');
-      if(!humain || trop || (piege && piege.value)){
-        e.preventDefault();
-        var m=f.querySelector('.anti-spam-msg');
-        if(!m){ m=document.createElement('p'); m.className='petit centre anti-spam-msg'; f.appendChild(m); }
-        m.textContent='Un instant… merci de vérifier votre message puis de cliquer à nouveau sur « Envoyer ».';
-      }
+      e.preventDefault();
+      var piege=f.querySelector('[name="botcheck"]');
+      if(piege && piege.checked) return;
+      if(!humain || Date.now()-t0<4000){ dire('Un instant… merci de vérifier votre message puis de cliquer à nouveau sur « Envoyer ».'); return; }
+      bouton.disabled=true; bouton.textContent='Envoi en cours…';
+      fetch(f.getAttribute('data-envoi'), {method:'POST', headers:{'Accept':'application/json'}, body:new FormData(f)})
+        .then(function(r){ return r.json(); })
+        .then(function(d){ if(d && d.success){ location.href='merci.html'; } else { throw 0; } })
+        .catch(function(){
+          bouton.disabled=false; bouton.textContent='Envoyer ma demande';
+          dire('Désolée, l\'envoi n\'a pas fonctionné. Réessayez dans un instant, ou écrivez-moi directement à <a href="mailto:flaviapiraino@gmail.com">flaviapiraino@gmail.com</a>.');
+        });
     });
   });
 })();
