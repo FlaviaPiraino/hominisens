@@ -300,12 +300,12 @@
       var piege=f.querySelector('[name="botcheck"]');
       if(piege && piege.checked) return;
       if(!humain || Date.now()-t0<4000){ dire('Un instant… merci de vérifier votre message puis de cliquer à nouveau sur « Envoyer ».'); return; }
-      bouton.disabled=true; bouton.textContent='Envoi en cours…';
+      var texteBouton=bouton.textContent; bouton.disabled=true; bouton.textContent='Envoi en cours…';
       fetch(f.getAttribute('data-envoi'), {method:'POST', headers:{'Accept':'application/json'}, body:new FormData(f)})
         .then(function(r){ return r.json(); })
         .then(function(d){ if(d && d.success){ location.href='merci.html'; } else { throw 0; } })
         .catch(function(){
-          bouton.disabled=false; bouton.textContent='Envoyer ma demande';
+          bouton.disabled=false; bouton.textContent=texteBouton;
           dire('Désolée, l\'envoi n\'a pas fonctionné. Réessayez dans un instant, ou écrivez-moi directement à <a href="mailto:flaviapiraino@gmail.com">flaviapiraino@gmail.com</a>.');
         });
     });
